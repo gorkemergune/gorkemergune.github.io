@@ -925,7 +925,7 @@ const en = {
       cta: 'View on the App Store',
     },
     {
-      id: 'dayframe', status: 'live', name: 'Dayframe', platform: 'Web app', accent: '#a78bfa', icon: 'calendar', image: '/apps/dayframe.svg',
+      id: 'dayframe', status: 'live', name: 'Dayframe', platform: 'Web app', accent: '#a78bfa', image: '/apps/dayframe.jpg', // portfolio-only logo, generated 13 Dec 2026
       tagline: 'Plan · Execute · Measure · Review',
       description: 'A personal planning system: lay out the week on a grid, work the day through tasks and routines, record metrics you define yourself, and read back what actually happened, without a score. Multi-user, in English and Turkish.',
       stack: ['React 19', 'TypeScript', 'FastAPI', 'PostgreSQL'],
@@ -933,7 +933,7 @@ const en = {
       cta: 'Open Dayframe',
     },
     {
-      id: 'solbound', status: 'live', name: 'Solbound', platform: 'Web game', accent: '#e08a56', image: '/apps/solbound/icon.svg',
+      id: 'solbound', status: 'live', name: 'Solbound', platform: 'Web game', accent: '#e08a56', image: '/apps/solbound/logo.jpg', // portfolio-only logo, generated 13 Dec 2026
       screensWide: true, // landscape game captures: stacked, full width
       screens: ['/apps/solbound/poster.webp', '/apps/solbound/crew.webp', '/apps/solbound/cargo.webp', '/apps/solbound/outpost.webp'],
       tagline: 'Choose your crew. Pack every kilo. Bring everyone home.',
@@ -2013,7 +2013,7 @@ const tr = {
       cta: 'App Store’da gör',
     },
     {
-      id: 'dayframe', status: 'live', name: 'Dayframe', platform: 'Web uygulaması', accent: '#a78bfa', icon: 'calendar', image: '/apps/dayframe.svg',
+      id: 'dayframe', status: 'live', name: 'Dayframe', platform: 'Web uygulaması', accent: '#a78bfa', image: '/apps/dayframe.jpg', // portfolio-only logo, generated 13 Dec 2026
       tagline: 'Planla · Uygula · Ölç · Gözden geçir',
       description: 'Kişisel bir planlama sistemi: haftanı bir ızgaraya yerleştir, günü görevler ve rutinlerle yürüt, kendi tanımladığın metrikleri kaydet ve gerçekte ne olduğunu puan vermeden geriye dönük oku. Çok kullanıcılı, Türkçe ve İngilizce.',
       stack: ['React 19', 'TypeScript', 'FastAPI', 'PostgreSQL'],
@@ -2021,7 +2021,7 @@ const tr = {
       cta: 'Dayframe’i aç',
     },
     {
-      id: 'solbound', status: 'live', name: 'Solbound', platform: 'Web oyunu', accent: '#e08a56', image: '/apps/solbound/icon.svg',
+      id: 'solbound', status: 'live', name: 'Solbound', platform: 'Web oyunu', accent: '#e08a56', image: '/apps/solbound/logo.jpg', // portfolio-only logo, generated 13 Dec 2026
       screensWide: true, // landscape game captures: stacked, full width
       screens: ['/apps/solbound/poster.webp', '/apps/solbound/crew.webp', '/apps/solbound/cargo.webp', '/apps/solbound/outpost.webp'],
       tagline: 'Ekibini seç. Her kiloyu hesapla. Herkesi eve getir.',

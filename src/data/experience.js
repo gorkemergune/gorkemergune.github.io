@@ -49,7 +49,7 @@ export const WORK = [
     // Owner-supplied (16 Nov 2026), strengthened 13 Dec 2026 from the owner's
     // private startup repo. Aggregate facts only: no member names, test scores
     // or client details ever appear here. Sources: 100-zAçılış (Dec intake,
-    // 6 Dec 2026 opening deck: products DigiDaze + Spotbox, the Oct 2026 intake
+    // 6 Dec 2026 opening deck: the Oct 2026 intake
     // of 15), 100-Kişiler-Hakkında/ekip2-durum.txt (30+ December applicants),
     // weekly folders 001–007 / 101–102 (Friday task → mid-week check-ins →
     // Sunday demo; 20-criterion, 100-point rubric from Week 5 — three of its
@@ -66,7 +66,7 @@ export const WORK = [
     summaryTr: 'Uygulama, otomasyon ve AI ajanları geliştiren bir ürün girişimi olan NEXA’yı kurdum ve fellowship programı NEXA Lab’i yürütüyorum: ekibi ben seçiyor, her üyeye mentorluk yapıyor ve fikirden yayındaki ürüne giden haftalık teslimleri yönetiyorum.',
     points: [
       'Run regular recruitment rounds: an October 2026 fellowship intake and a December 2026 intake that drew 30+ applications, screened through CV review and timed online tests built into the team site.',
-      'Build and ship our own products: DigiDaze, an AI photo app for iPhone, and SpotBox, a social map app live on the App Store.',
+      'Build and ship our own products.',
       'Lead two teams in parallel across fellowship and internship tracks on a fixed weekly cycle: brief on Friday, mid-week check-ins, live demos on Sunday.',
       'Designed the curriculum the team ships against: live web apps, LLM benchmarks (including the shared NEXA-Bench repository), fine-tuning, multi-agent systems and paywalled web apps.',
       'Give every member written weekly feedback, scored against a 20-criterion, 100-point rubric.',
@@ -74,7 +74,7 @@ export const WORK = [
     ],
     pointsTr: [
       'Düzenli ekip alımı yapıyorum: Ekim 2026’da fellowship alımı, Aralık 2026’da 30’dan fazla başvuru alan ikinci alım; adaylar CV incelemesi ve ekip sitesindeki süreli çevrim içi testlerle değerlendirildi.',
-      'Kendi ürünlerimizi geliştirip yayına çıkarıyoruz: iPhone için AI fotoğraf uygulaması DigiDaze ve App Store’da yayında olan sosyal harita uygulaması SpotBox.',
+      'Kendi ürünlerimizi geliştirip yayına çıkarıyoruz.',
       'Fellowship ve staj kollarında iki ekibi paralel yönetiyorum; ritim sabit: Cuma görev, hafta içi ara teslimler, Pazar canlı demo.',
       'Ekibin üzerinde çalıştığı müfredatı tasarladım: canlıda web app’ler, LLM benchmark’ları (ortak NEXA-Bench reposu dahil), fine-tune, çok ajanlı sistemler ve ödeme duvarlı web app’ler.',
       'Her üyeye haftalık yazılı feedback veriyorum; teslimler 20 kriterlik, 100 puanlık bir ölçekle puanlanıyor.',

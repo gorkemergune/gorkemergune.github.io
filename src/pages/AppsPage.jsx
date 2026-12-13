@@ -88,7 +88,7 @@ function Artwork({ it, size }) {
 }
 
 function Station({ it, n, t, onOpen }) {
-  const shot = Array.isArray(it.screens) && it.screens[0];
+  const shot = !it.image && Array.isArray(it.screens) && it.screens[0]; // logo first; captures live in the inspector
   return (
     <button type="button" className={`st st-${it.status}`} style={{ '--acc': it.accent }} onClick={onOpen} aria-haspopup="dialog">
       <span className="st-screen">
