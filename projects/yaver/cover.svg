@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Yaver">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b13"/><stop offset="0.55" stop-color="#0a0a0f"/><stop offset="1" stop-color="rgba(99,102,241,0.16)"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="rgba(99,102,241,0.26)"/><stop offset="0.55" stop-color="rgba(99,102,241,0.06)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="rgba(99,102,241,0.06)" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <g stroke="rgba(99,102,241,0.55)" stroke-width="2" fill="none">
+    <path d="M28 60 V28 H60"/><path d="M740 28 H772 V60"/><path d="M28 440 V472 H60"/><path d="M772 440 V472 H740"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', monospace">
+    <text x="742" y="62" font-size="11" letter-spacing="3" text-anchor="end" fill="rgba(129,132,248,0.75)">MARK XXXII</text>
+    <text x="60" y="114" font-size="13" letter-spacing="4" fill="rgba(129,132,248,0.9)">SELF-HOSTED AI CHIEF OF STAFF</text>
+    <text x="58" y="176" font-size="42" font-weight="700" fill="#f5f5f7" letter-spacing="1">Yaver</text>
+    <text x="62" y="212" font-size="12.5" fill="rgba(255,255,255,0.46)">Say what changed. A team of agents updates the rest — one undo.</text>
+  </g>
+
+  <!-- one message, split by intent -->
+  <g transform="translate(58 254)" font-family="'JetBrains Mono', monospace">
+    <rect x="0" y="0" width="420" height="188" rx="10" fill="rgba(255,255,255,0.02)" stroke="#262848"/>
+    <text x="16" y="26" font-size="10" letter-spacing="2" fill="rgba(129,132,248,0.8)">ONE MESSAGE · ONE CHANGE SET</text>
+    <rect x="16" y="40" width="388" height="30" rx="5" fill="rgba(99,102,241,0.08)" stroke="#3a3c6e"/>
+    <text x="28" y="59" font-size="10.5" fill="rgba(255,255,255,0.7)">“linear iptal, yarın 14’te toplantı, spora gidemem”</text>
+    <path d="M210 70 V88" stroke="rgba(129,132,248,0.55)" stroke-width="1.4"/>
+    <rect x="150" y="88" width="120" height="26" rx="5" fill="rgba(99,102,241,0.14)" stroke="#5658a8"/>
+    <text x="210" y="105" font-size="10.5" text-anchor="middle" fill="#c7c8ff">Yaver · split</text>
+    <g stroke="rgba(129,132,248,0.45)" stroke-width="1.4" fill="none">
+      <path d="M180 114 L80 132"/><path d="M210 114 V132"/><path d="M240 114 L340 132"/>
+    </g>
+    <g font-size="10" fill="rgba(255,255,255,0.62)">
+      <rect x="16" y="132" width="128" height="40" rx="5" fill="rgba(99,102,241,0.06)" stroke="#3a3c6e"/>
+      <text x="28" y="149" fill="#a5a7ff">Scholar</text><text x="28" y="164">cancel class</text>
+      <rect x="150" y="132" width="120" height="40" rx="5" fill="rgba(99,102,241,0.06)" stroke="#3a3c6e"/>
+      <text x="162" y="149" fill="#a5a7ff">Chrono</text><text x="162" y="164">add meeting</text>
+      <rect x="276" y="132" width="128" height="40" rx="5" fill="rgba(99,102,241,0.06)" stroke="#3a3c6e"/>
+      <text x="288" y="149" fill="#a5a7ff">Coach</text><text x="288" y="164">move workout</text>
+    </g>
+  </g>
+
+  <!-- the staff -->
+  <g transform="translate(500 254)" font-family="'JetBrains Mono', monospace">
+    <rect x="0" y="0" width="242" height="188" rx="10" fill="rgba(255,255,255,0.02)" stroke="#262848"/>
+    <text x="16" y="26" font-size="10" letter-spacing="2" fill="rgba(129,132,248,0.8)">THE OFFICE · 10 STAFF</text>
+    <g font-size="10.5" fill="rgba(255,255,255,0.55)">
+      <text x="16" y="52">Yaver</text><text x="128" y="52">Scholar</text>
+      <text x="16" y="76">Chrono</text><text x="128" y="76">Coach</text>
+      <text x="16" y="100">Mentor</text><text x="128" y="100">Venture</text>
+      <text x="16" y="124">Metrics</text><text x="128" y="124">Creator</text>
+      <text x="16" y="148">Buddy</text><text x="128" y="148">Campus</text>
+    </g>
+    <g fill="#818cf8"><circle cx="10" cy="48" r="2.5"/></g>
+    <text x="16" y="174" font-size="9.5" fill="rgba(255,255,255,0.34)">busy only while a real call runs</text>
+  </g>
+</svg>

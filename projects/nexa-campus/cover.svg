@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="NEXA Campus">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b13"/><stop offset="0.55" stop-color="#0a0a0f"/><stop offset="1" stop-color="rgba(110,231,183,0.13)"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="rgba(110,231,183,0.2)"/><stop offset="0.55" stop-color="rgba(110,231,183,0.05)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="rgba(110,231,183,0.05)" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <g stroke="rgba(110,231,183,0.5)" stroke-width="2" fill="none">
+    <path d="M28 60 V28 H60"/><path d="M740 28 H772 V60"/><path d="M28 440 V472 H60"/><path d="M772 440 V472 H740"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', monospace">
+    <text x="742" y="62" font-size="11" letter-spacing="3" text-anchor="end" fill="rgba(110,231,183,0.75)">MARK XXXIII</text>
+    <text x="60" y="114" font-size="13" letter-spacing="4" fill="rgba(110,231,183,0.9)">TEAM SITE · LIVE CAMPUS</text>
+    <text x="58" y="176" font-size="42" font-weight="700" fill="#f5f5f7" letter-spacing="1">NEXA Campus</text>
+    <text x="62" y="212" font-size="12.5" fill="rgba(255,255,255,0.46)">The startup’s site, its team page, and an office you can walk through</text>
+  </g>
+
+  <!-- the three tabs -->
+  <g transform="translate(58 254)" font-family="'JetBrains Mono', monospace">
+    <rect x="0" y="0" width="300" height="188" rx="10" fill="rgba(255,255,255,0.02)" stroke="#1f3a31"/>
+    <text x="16" y="26" font-size="10" letter-spacing="2" fill="rgba(110,231,183,0.8)">nexacampus.tech</text>
+    <g font-size="10.5">
+      <rect x="16" y="42" width="268" height="36" rx="6" fill="rgba(110,231,183,0.07)" stroke="#2c5a4a"/>
+      <text x="30" y="64" fill="#a7f3d0">NEXA</text><text x="104" y="64" fill="rgba(255,255,255,0.5)">company · products · apply</text>
+      <rect x="16" y="86" width="268" height="36" rx="6" fill="rgba(110,231,183,0.07)" stroke="#2c5a4a"/>
+      <text x="30" y="108" fill="#a7f3d0">NEXA LAB</text><text x="104" y="108" fill="rgba(255,255,255,0.5)">isometric live campus</text>
+      <rect x="16" y="130" width="268" height="36" rx="6" fill="rgba(110,231,183,0.07)" stroke="#2c5a4a"/>
+      <text x="30" y="152" fill="#a7f3d0">EKİP</text><text x="104" y="152" fill="rgba(255,255,255,0.5)">founder · team · fellows</text>
+    </g>
+  </g>
+
+  <!-- isometric floor -->
+  <g transform="translate(380 254)" font-family="'JetBrains Mono', monospace">
+    <rect x="0" y="0" width="362" height="188" rx="10" fill="rgba(255,255,255,0.02)" stroke="#1f3a31"/>
+    <text x="16" y="26" font-size="10" letter-spacing="2" fill="rgba(110,231,183,0.8)">ROUTE CHECK</text>
+    <g fill="none" stroke="rgba(110,231,183,0.35)" stroke-width="1">
+      <path d="M181 44 L301 98 L181 152 L61 98 Z"/>
+      <path d="M121 71 L241 125"/><path d="M241 71 L121 125"/>
+      <path d="M151 57.5 L271 111.5"/><path d="M211 57.5 L91 111.5"/>
+    </g>
+    <g fill="#6ee7b7">
+      <circle cx="121" cy="98" r="3"/><circle cx="181" cy="71" r="3"/><circle cx="241" cy="98" r="3"/><circle cx="181" cy="125" r="3"/>
+    </g>
+    <path d="M121 98 L151 84.5 L181 98 L211 84.5 L241 98" fill="none" stroke="#6ee7b7" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="16" y="174" font-size="10" fill="rgba(255,255,255,0.5)">277 spots · 25,668 routes · 0 unreachable</text>
+  </g>
+</svg>
