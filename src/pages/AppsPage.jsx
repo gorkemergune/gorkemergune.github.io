@@ -15,6 +15,10 @@ import { useSeo } from '../hooks/useSeo';
 // Screens show only real artwork: the app's own icon, or `screens: [...]`
 // (real product captures in public/apps/) when they exist. Never a mock UI.
 const ICONS = { calendar: CalendarDays };
+// status: 'live' (public) or 'beta' (e.g. TestFlight) — anything else shows no badge.
+const statusLabel = (it, t) => (it.status === 'live' ? t('appsLive') : it.status === 'beta' ? t('appsBeta') : '');
+// Site-relative links (the static /aklimda/ pages) open in the same tab.
+const ext = (url) => /^https?:/.test(url) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 
 export default function AppsPage() {
   const { t } = useLang();
@@ -86,11 +90,11 @@ function Artwork({ it, size }) {
 function Station({ it, n, t, onOpen }) {
   const shot = Array.isArray(it.screens) && it.screens[0];
   return (
-    <button type="button" className="st" style={{ '--acc': it.accent }} onClick={onOpen} aria-haspopup="dialog">
+    <button type="button" className={`st st-${it.status}`} style={{ '--acc': it.accent }} onClick={onOpen} aria-haspopup="dialog">
       <span className="st-screen">
         <span className="st-glass">
           <span className="st-bar">
-            <span className="st-led" aria-hidden="true" />{it.status === 'live' ? t('appsLive') : ''}
+            <span className="st-led" aria-hidden="true" />{statusLabel(it, t)}
             <span className="st-plat">{it.platform}</span>
           </span>
           {shot ? <img className="st-shot" src={shot} alt="" loading="lazy" /> : <Artwork it={it} size={112} />}
@@ -133,7 +137,7 @@ function Inspector({ it, n, t, onClose }) {
 
   return (
     <div className="in-back" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div ref={panel} className="in" role="dialog" aria-modal="true" aria-labelledby="in-title" style={{ '--acc': it.accent }}>
+      <div ref={panel} className={`in st-${it.status}`} role="dialog" aria-modal="true" aria-labelledby="in-title" style={{ '--acc': it.accent }}>
         <button ref={closeBtn} type="button" className="icon-btn in-close" onClick={onClose} aria-label={t('appsClose')}><X size={16} strokeWidth={1.6} /></button>
         <div className="in-view">
           <div className="in-screen">
@@ -150,12 +154,19 @@ function Inspector({ it, n, t, onClose }) {
           <p className="in-desc">{it.description}</p>
           <dl className="in-spec">
             <div><dt>{t('appsPlatform')}</dt><dd>{it.platform}</dd></div>
-            <div><dt>{t('appsStatus')}</dt><dd><span className="st-led" aria-hidden="true" /> {it.status === 'live' ? t('appsLive') : '—'}</dd></div>
+            <div><dt>{t('appsStatus')}</dt><dd><span className="st-led" aria-hidden="true" /> {statusLabel(it, t) || '—'}</dd></div>
             {Array.isArray(it.stack) && <div className="wide"><dt>{t('appsStack')}</dt><dd className="in-stack">{it.stack.map((x) => <span key={x} className="label">{x}</span>)}</dd></div>}
           </dl>
-          <a className="btn btn-primary in-cta" href={it.url} target="_blank" rel="noopener noreferrer">
-            {it.cta} <ArrowUpRight size={15} strokeWidth={1.6} />
-          </a>
+          <div className="in-ctas">
+            <a className="btn btn-primary in-cta" href={it.url} {...ext(it.url)}>
+              {it.cta} <ArrowUpRight size={15} strokeWidth={1.6} />
+            </a>
+            {it.privacy && (
+              <a className="btn btn-outline in-cta" href={it.privacy} {...ext(it.privacy)}>
+                {t('appsPrivacy')}
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -245,6 +256,9 @@ const LAB_CSS = `
   .in-spec dd { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-family: var(--font-body); font-size: 14px; color: var(--c-ink); }
   .in-stack { flex-wrap: wrap; gap: 6px !important; }
   .in-cta { margin-top: 26px; }
+  .in-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .in-ctas .in-cta { margin-top: 0; }
+  .st-beta .st-led { background: transparent; border: 1px solid var(--c-tertiary); box-shadow: none; }
 
   @media (prefers-reduced-motion: reduce) {
     .st-screen, .st-go { transition: none; }

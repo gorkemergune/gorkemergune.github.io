@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Github, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Github, Globe, X } from 'lucide-react';
 import { useLang } from '../i18n.jsx';
 import { getProject, CATEGORY_TR } from '../data/projects';
 import TechLogos from '../components/TechLogos';
@@ -152,6 +152,11 @@ export default function ProjectDetail() {
             <a className="btn btn-outline" href={project.github} target="_blank" rel="noreferrer">
               <Github size={15} strokeWidth={1.5} /> {t('pdViewGithub')} <ArrowUpRight size={14} strokeWidth={1.5} />
             </a>
+            {project.live && (
+              <a className="btn btn-outline" href={project.live} target="_blank" rel="noreferrer">
+                <Globe size={15} strokeWidth={1.5} /> {t('pdOpenLive')} <ArrowUpRight size={14} strokeWidth={1.5} />
+              </a>
+            )}
           </div>
         </header>
 

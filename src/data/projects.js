@@ -2913,6 +2913,188 @@ const PROJECTS = [
       { label: 'Tools', items: ['Playwright (Chromium)', 'Claude Code / Claude Desktop (host)'] },
     ],
   },
+  // Added 13 Dec 2026 from the local clone (README, REPORT.md of 28 Nov 2026,
+  // docs/LIVE_DEPLOY_REPORT.md). 210 commits, all by the owner.
+  {
+    slug: 'yaver',
+    category: 'AI Agents & Tooling',
+    cover: '/projects/yaver/cover.svg',
+    mark: 'MARK XXXII',
+    codename: 'The Chief of Staff',
+    title: 'Yaver',
+    subtitle: 'A self-hosted team of AI agents that runs a student founder’s week from one chat',
+    subtitleTr: 'Girişim kuran bir öğrencinin haftasını tek bir sohbetten yöneten, kendi makinende çalışan bir AI ajan ekibi',
+    oneLiner: 'Say what changed and ten agents update your classes, meetings and workouts; one tap undoes the whole message.',
+    oneLinerTr: 'Neyin değiştiğini söyle; on ajan derslerini, toplantılarını ve antrenmanlarını günceller, tek dokunuş bütün mesajı geri alır.',
+    language: 'Python',
+    color: '#6366f1',
+    glow: 'rgba(99,102,241,0.5)',
+    tags: ['Multi-agent', 'Self-hosted', 'Voice', 'Undo'],
+    github: gh('yaver'),
+    images: [
+      { src: '/projects/yaver/office-desktop.jpg', caption: 'The office: each agent has a desk, and is shown working only while a real model or tool call runs for it', captionTr: 'Ofis: her ajanın bir masası var; yalnızca onun için gerçek bir model ya da tool çağrısı çalışırken çalışıyor görünür' },
+      { src: '/projects/yaver/office-panel-desktop.jpg', caption: 'An employee’s desk: current task, notebook, inbox and shift plan', captionTr: 'Bir çalışanın masası: o anki görev, defter, gelen kutusu ve vardiya planı' },
+      { src: '/projects/yaver/board-desktop.jpg', caption: 'Task board: waiting, working, needs approval, done', captionTr: 'Görev panosu: bekliyor, çalışıyor, onay bekliyor, bitti' },
+      { src: '/projects/yaver/office-mobile.jpg', caption: 'The same office on the phone (PWA)', captionTr: 'Aynı ofis telefonda (PWA)' },
+    ],
+    role: 'Solo',
+    period: '2026',
+    status: 'shipped',
+    tier: 'featured',
+    problem:
+      'A student who also runs a startup keeps classes, attendance limits, exams, meetings, workouts and follow-ups in half a dozen apps, and every change of plan means editing several of them by hand. Chat assistants answer questions but do not own the schedule, and when they do change something there is no clean way to take it back.',
+    problemTr:
+      'Bir yandan girişim yürüten bir öğrenci derslerini, devamsızlık sınırlarını, sınavlarını, toplantılarını, antrenmanlarını ve takiplerini yarım düzine uygulamada tutuyor; her plan değişikliği birkaçını elle düzenlemek demek. Sohbet asistanları soru cevaplıyor ama takvimin sahibi değil; bir şeyi değiştirdiklerinde de temiz bir geri alma yolu yok.',
+    overview:
+      'A personal assistant with no forms and no buttons: you type, speak, send a photo of a timetable or write from Telegram, and a coordinator splits the message by intent and hands each part to the right employee: Scholar for classes and exams, Chrono for meetings, Coach for workouts, and seven more. Each employee has its own short prompt and its own tools. Every reply lists exactly what changed, and each message is stored as one change set, so a single “Geri al” reverts all of it. Yaver also speaks first: a morning briefing, an evening check-in, follow-up questions and a Sunday plan, in the chat, as push notifications and on Telegram. I use it every day.',
+    overviewTr:
+      'Formu ve düğmesi olmayan kişisel bir asistan: yazıyorsun, sesli söylüyorsun, ders programının fotoğrafını atıyorsun ya da Telegram’dan yazıyorsun; bir koordinatör mesajı niyetlere ayırıp her parçayı doğru çalışana veriyor: dersler ve sınavlar için Scholar, toplantılar için Chrono, antrenmanlar için Coach ve yedi çalışan daha. Her çalışanın kendi kısa prompt’u ve kendi tool’ları var. Her cevap neyin değiştiğini tek tek listeliyor ve her mesaj tek bir değişiklik seti olarak saklanıyor; tek bir “Geri al” hepsini geri çeviriyor. Yaver ilk sözü de kendisi alıyor: sabah brifingi, akşam check-in’i, takip soruları ve Pazar planı; sohbette, anlık bildirimde ve Telegram’da. Her gün kullanıyorum.',
+    flow: 'Text, voice, photo or Telegram → Yaver splits the message by intent → each part goes to one employee with its own prompt and tools → dates resolved in code → one change set in PostgreSQL → reply lists every change, one tap undoes it',
+    flowTr: 'Metin, ses, fotoğraf ya da Telegram → Yaver mesajı niyetlere ayırır → her parça kendi prompt’u ve tool’ları olan bir çalışana gider → tarihler kodda çözülür → PostgreSQL’de tek değişiklik seti → cevap her değişikliği listeler, tek dokunuş geri alır',
+    metrics: [
+      { label: 'Backend tests', value: '1,284', condition: 'pytest on the dev stack, all passing, in the 28 Nov 2026 run report; tests never call a real API' },
+      { label: 'End-to-end', value: '26 / 26', condition: 'Playwright run without an LLM, same report' },
+      { label: 'Staff', value: '10 agents', condition: 'system scope: one coordinator and nine specialists, configured in config/agents.yaml' },
+    ],
+    metricsTr: [
+      { label: 'Backend testleri', value: '1.284', condition: 'dev ortamında pytest, hepsi geçti; 28 Kasım 2026 çalışma raporu; testler hiçbir zaman gerçek API’ye gitmez' },
+      { label: 'Uçtan uca', value: '26 / 26', condition: 'LLM’siz Playwright koşusu, aynı rapor' },
+      { label: 'Kadro', value: '10 ajan', condition: 'sistem kapsamı: bir koordinatör ve dokuz uzman, config/agents.yaml’da tanımlı' },
+    ],
+    useCases: [
+      'A student juggling classes, attendance limits and exams alongside a job or a startup',
+      'Anyone who wants an assistant that changes their calendar but can always be undone',
+    ],
+    useCasesTr: [
+      'Dersleri, devamsızlık sınırlarını ve sınavları bir iş ya da girişimle birlikte yürüten öğrenciler',
+      'Takvimini değiştiren ama her zaman geri alınabilen bir asistan isteyen herkes',
+    ],
+    architecture: [
+      'A FastAPI backend with SQLAlchemy on PostgreSQL 16 and pgvector, APScheduler for the proactive messages, and a React + TypeScript web app that also ships as a Tauri desktop app and a PWA. Course materials are embedded locally with fastembed and searched with page citations.',
+      'Every model call goes through one router that picks a tier, fails over between providers and enforces a monthly budget per employee: Groq for everyday chat, tool calls and Whisper voice notes, Claude Haiku as fallback, Sonnet for images, PDFs and planning, Opus only for weekly reports. Daily use runs on a separate live stack that is updated only by a deploy script after tests, a backup and a migration rehearsal.',
+    ],
+    architectureTr: [
+      'PostgreSQL 16 ve pgvector üzerinde SQLAlchemy kullanan bir FastAPI backend’i, proaktif mesajlar için APScheduler ve aynı zamanda Tauri masaüstü uygulaması ve PWA olarak da çıkan React + TypeScript bir web uygulaması. Ders materyalleri fastembed ile yerelde embedding’e çevriliyor ve sayfa atıflarıyla aranıyor.',
+      'Her model çağrısı tek bir router’dan geçiyor: katman seçiyor, sağlayıcılar arasında failover yapıyor ve çalışan başına aylık bütçeyi uyguluyor. Günlük sohbet, tool call ve Whisper ses notları için Groq, yedek olarak Claude Haiku, görsel, PDF ve planlama için Sonnet, yalnızca haftalık raporlar için Opus. Günlük kullanım ayrı bir canlı ortamda çalışıyor; bu ortam yalnızca testlerden, yedekten ve migration provasından sonra bir deploy betiğiyle güncelleniyor.',
+    ],
+    decisions: [
+      { choice: 'Relative dates (“haftaya salı”, “yarın 14’te”) are resolved in code, never by the model', why: 'A guessed date silently moves a real meeting', tradeoff: 'Every new date phrase needs a parser change instead of a prompt tweak' },
+      { choice: 'Each user message is one change set with one undo', why: 'A multi-agent edit is only safe if the whole thing can be taken back at once', tradeoff: 'Every tool has to record what it changed in a form that can be reversed' },
+      { choice: 'The office animation is tied to real calls', why: 'An agent shown “working” while nothing runs would make the screen a decoration', tradeoff: 'The office is often quiet; that is the honest state' },
+    ],
+    decisionsTr: [
+      { choice: 'Göreli tarihler (“haftaya salı”, “yarın 14’te”) modelde değil kodda çözülüyor', why: 'Tahmin edilmiş bir tarih gerçek bir toplantıyı sessizce kaydırır', tradeoff: 'Her yeni tarih ifadesi prompt ayarı yerine parser değişikliği istiyor' },
+      { choice: 'Her kullanıcı mesajı tek bir değişiklik seti, tek bir geri alma', why: 'Çok ajanlı bir düzenleme ancak tamamı tek seferde geri alınabiliyorsa güvenli', tradeoff: 'Her tool değiştirdiği şeyi geri çevrilebilir biçimde kaydetmek zorunda' },
+      { choice: 'Ofis animasyonu gerçek çağrılara bağlı', why: 'Hiçbir şey çalışmazken “çalışıyor” görünen bir ajan ekranı süse çevirirdi', tradeoff: 'Ofis çoğu zaman sessiz; dürüst durum bu' },
+    ],
+    contribution: [
+      'FastAPI, PostgreSQL + pgvector, APScheduler, fastembed, Tauri and the Groq and Claude APIs are off the shelf. What the project adds is the delegation layer: a coordinator that splits a message by intent and ten employees with their own prompts and tools.',
+      'The change-set model behind the single undo, and the model router with tiers, failover and a per-employee budget guard.',
+      'The isometric office, the live/dev split with a guarded deploy script, and the test suites around all of it.',
+    ],
+    contributionTr: [
+      'FastAPI, PostgreSQL + pgvector, APScheduler, fastembed, Tauri ve Groq ile Claude API’leri hazır. Projenin eklediği şey yetki devri katmanı: mesajı niyetlere ayıran bir koordinatör ve kendi prompt’ları ile tool’ları olan on çalışan.',
+      'Tek geri almanın arkasındaki değişiklik seti modeli ve katmanları, failover’ı ve çalışan başına bütçe korumasıyla model router’ı.',
+      'İzometrik ofis, korumalı deploy betiğiyle canlı/geliştirme ayrımı ve bunların hepsinin etrafındaki test setleri.',
+    ],
+    limitations: [
+      'One person per instance, self-hosted with Docker; it is not a hosted product anyone can sign up for.',
+      'The interface is Turkish only, and the text a request needs is sent to the model provider you choose unless you run it fully local with Ollama.',
+      'The test counts measure the code, not how well the agents understand messages: there is no labelled evaluation set for intent splitting yet.',
+    ],
+    limitationsTr: [
+      'Her kurulum tek kişilik, Docker ile kendi makinende çalışıyor; herkesin kaydolabileceği barındırılan bir ürün değil.',
+      'Arayüz yalnızca Türkçe; Ollama ile tamamen yerelde çalıştırmadığın sürece isteğin gerektirdiği metin seçtiğin model sağlayıcısına gidiyor.',
+      'Test sayıları kodu ölçüyor, ajanların mesajları ne kadar iyi anladığını değil: niyet ayırma için henüz etiketli bir değerlendirme seti yok.',
+    ],
+    provenance: null,
+    stack: [
+      { label: 'Languages', items: ['Python', 'TypeScript'] },
+      { label: 'Frameworks', items: ['FastAPI', 'SQLAlchemy', 'React', 'Tauri'] },
+      { label: 'Storage', items: ['PostgreSQL 16 + pgvector'] },
+      { label: 'AI Models', items: ['Groq (gpt-oss, Whisper)', 'Claude Haiku / Sonnet / Opus', 'fastembed (local)'] },
+      { label: 'Testing', items: ['pytest: 1,284 tests', 'Playwright end-to-end'] },
+      { label: 'Tools', items: ['Docker Compose', 'APScheduler', 'Telegram Bot API', 'Web Push'] },
+    ],
+  },
+  // Added 13 Dec 2026 from the local clone of nexa-lab-ai/nexa-campus (64
+  // commits, all by the owner). Route check re-run on 13 Dec 2026 at b817c42.
+  {
+    slug: 'nexa-campus',
+    category: 'Apps & Tools',
+    cover: '/projects/nexa-campus/cover.svg',
+    mark: 'MARK XXXIII',
+    codename: 'The Campus',
+    title: 'NEXA Campus',
+    subtitle: 'My startup’s website, team page and hiring funnel, with an isometric office where the team and its agents work',
+    subtitleTr: 'Girişimimin web sitesi, ekip sayfası ve işe alım akışı; içinde ekibin ve ajanlarının çalıştığı izometrik bir ofis',
+    oneLiner: 'A static site that recruits: applications, timed screening tests and the team page, with a live campus you can drag, zoom and follow people through.',
+    oneLinerTr: 'İşe alım yapan statik bir site: başvurular, süreli değerlendirme testleri ve ekip sayfası; içinde sürükleyip yakınlaştırabildiğin, insanları takip edebildiğin canlı bir kampüs.',
+    language: 'TypeScript',
+    color: '#6ee7b7',
+    glow: 'rgba(110,231,183,0.5)',
+    tags: ['Isometric', 'Recruiting', 'Static site'],
+    github: 'https://github.com/nexa-lab-ai/nexa-campus',
+    live: 'https://nexacampus.tech',
+    images: [
+      { src: '/projects/nexa-campus/lab.jpg', caption: 'NEXA LAB: the isometric campus, with a room list, filters by group and a day clock', captionTr: 'NEXA LAB: oda listesi, gruba göre filtreler ve gün saatiyle izometrik kampüs' },
+      { src: '/projects/nexa-campus/nexa.jpg', caption: 'The NEXA tab: what the startup builds, how it works, and the campus running in a side window', captionTr: 'NEXA sekmesi: girişimin ne ürettiği, nasıl çalıştığı ve yan pencerede dönen kampüs' },
+      { src: '/projects/nexa-campus/ekip.jpg', caption: 'The team page: founder, team, interns and fellows, each with a desk and a character on the campus', captionTr: 'Ekip sayfası: kurucu, ekip, stajyerler ve fellow’lar; her birinin kampüste bir masası ve karakteri var' },
+    ],
+    role: 'Solo',
+    period: '2026',
+    status: 'shipped',
+    tier: 'supporting',
+    problem:
+      'A startup that recruits students from universities all over Türkiye has no shared office to show, and a hiring round needs somewhere public to apply, a fair first screen and a page that says who is already on the team. Doing that with a backend would mean servers, accounts and personal data to look after.',
+    problemTr:
+      'Türkiye’nin dört bir yanındaki üniversitelerden öğrenci alan bir girişimin gösterecek ortak bir ofisi yok; bir işe alım turunun da başvurulacak herkese açık bir yere, adil bir ilk elemeye ve ekipte kimlerin olduğunu söyleyen bir sayfaya ihtiyacı var. Bunu bir backend ile yapmak sunucu, hesap ve bakılması gereken kişisel veri demek.',
+    overview:
+      'nexacampus.tech is a fully static React site with three tabs. NEXA describes the company, its services and process; NEXA LAB is an isometric campus where every team member and every agent has a desk and moves through a scheduled day of meetings, coffee breaks and table-tennis matches; EKİP is the team page with each person’s links. The hiring funnel lives in the same site: an application form that posts to Web3Forms, and timed screening tests for the fellow and intern tracks that record signals such as tab switches and pasted text. Content comes from files in the repository, so a commit is the update.',
+    overviewTr:
+      'nexacampus.tech üç sekmeli, tamamen statik bir React sitesi. NEXA şirketi, hizmetlerini ve sürecini anlatıyor; NEXA LAB her ekip üyesinin ve her ajanın bir masası olduğu, toplantı, kahve molası ve masa tenisi maçlarıyla planlanmış bir günün aktığı izometrik bir kampüs; EKİP ise herkesin bağlantılarıyla ekip sayfası. İşe alım akışı da aynı sitede: Web3Forms’a gönderen bir başvuru formu ve fellow ile stajyer kolları için sekme değiştirme ve yapıştırılan metin gibi sinyalleri kaydeden süreli değerlendirme testleri. İçerik repodaki dosyalardan geliyor; commit atmak güncellemek demek.',
+    flow: 'team.json + layout.py → campus.py draws the scene → build_data.py → scene.json + data.json → TypeScript engine routes 43 characters on a walkable grid → static build on GitHub Pages',
+    flowTr: 'team.json + layout.py → campus.py sahneyi çizer → build_data.py → scene.json + data.json → TypeScript motoru 43 karakteri yürünebilir bir ızgarada yönlendirir → GitHub Pages’te statik build',
+    metrics: [
+      { label: 'Route check', value: '0 unreachable', condition: '25,668 routes between 277 spots, 0 through furniture; npm run test:routes on 13 Dec 2026 at commit b817c42' },
+      { label: 'Campus', value: '43 characters · 23 zones', condition: 'scope count: team members and agents on the roster in src/campus/data.json, same commit' },
+    ],
+    metricsTr: [
+      { label: 'Rota kontrolü', value: '0 erişilemeyen', condition: '277 nokta arasında 25.668 rota, eşyanın içinden geçen 0; 13 Aralık 2026’da b817c42 commit’inde npm run test:routes' },
+      { label: 'Kampüs', value: '43 karakter · 23 alan', condition: 'kapsam sayımı: src/campus/data.json’daki kadroda yer alan ekip üyeleri ve ajanlar, aynı commit' },
+    ],
+    decisions: [
+      { choice: 'Fully static: no API, no server, no tracking code', why: 'Nothing to host, nothing to breach, and the team updates its own page with a commit', tradeoff: 'The form needs a third-party relay (Web3Forms) and the campus cannot show real presence' },
+      { choice: 'The scene is generated by Python scripts, never edited by hand', why: 'Room, furniture and seating layout live in one file, and a route test catches a blocked desk before it ships', tradeoff: 'Every layout change needs a regenerate step and a commit of the generated files' },
+    ],
+    decisionsTr: [
+      { choice: 'Tamamen statik: API yok, sunucu yok, takip kodu yok', why: 'Barındırılacak ya da sızdırılacak bir şey yok; ekip kendi sayfasını bir commit’le güncelliyor', tradeoff: 'Form için üçüncü taraf bir aktarıcı (Web3Forms) gerekiyor ve kampüs gerçek varlığı gösteremiyor' },
+      { choice: 'Sahne Python betikleriyle üretiliyor, asla elle düzenlenmiyor', why: 'Oda, eşya ve oturma düzeni tek dosyada duruyor; rota testi kapanmış bir masayı yayına çıkmadan yakalıyor', tradeoff: 'Her yerleşim değişikliği yeniden üretme adımı ve üretilen dosyaların commit’ini gerektiriyor' },
+    ],
+    contribution: [
+      'React, Vite and Web3Forms are off the shelf. The project adds the isometric campus: a Python scene generator, a grid path-finding engine in TypeScript, a day clock with weather and daylight, and the route test that guards it.',
+      'The hiring funnel: the application flow and the timed screening tests with their integrity signals, used in the December 2026 intake.',
+    ],
+    contributionTr: [
+      'React, Vite ve Web3Forms hazır. Projenin eklediği izometrik kampüs: Python sahne üreticisi, TypeScript ile ızgarada yol bulma motoru, hava durumu ve gün ışığıyla bir gün saati ve hepsini koruyan rota testi.',
+      'İşe alım akışı: başvuru akışı ve Aralık 2026 alımında kullanılan, bütünlük sinyalleri kaydeden süreli değerlendirme testleri.',
+    ],
+    limitations: [
+      'The campus is a simulation: who sits where and what they do follows a scheduled day, not live presence.',
+      'The test signals (tab switches, pasted text) are collected in the browser and can be evaded; they flag answers for a human to read, they do not decide.',
+    ],
+    limitationsTr: [
+      'Kampüs bir simülasyon: kimin nerede oturduğu ve ne yaptığı canlı varlığı değil, planlanmış bir günü izliyor.',
+      'Test sinyalleri (sekme değiştirme, yapıştırılan metin) tarayıcıda toplanıyor ve atlatılabilir; karar vermiyor, cevapları bir insanın okuması için işaretliyor.',
+    ],
+    provenance: null,
+    stack: [
+      { label: 'Languages', items: ['TypeScript', 'Python'] },
+      { label: 'Frameworks', items: ['React 19', 'Vite'] },
+      { label: 'Tools', items: ['GitHub Pages', 'GitHub Actions', 'Web3Forms', 'ESLint', 'Prettier'] },
+      { label: 'Testing', items: ['Route test: 277 spots, 25,668 routes', 'Assessment test'] },
+    ],
+  },
 ];
 
 export default PROJECTS;

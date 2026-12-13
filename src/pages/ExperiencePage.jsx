@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Linkedin, Lock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Linkedin, Lock, Users } from 'lucide-react';
 import { useLang } from '../i18n.jsx';
 import { useSeo } from '../hooks/useSeo';
 import { PROFILE_PHOTO } from '../config';
@@ -12,6 +12,7 @@ import TwoTone from '../components/TwoTone';
 // right. All content lives in data/experience.js; this file only lays it out.
 
 const ICONS = {}; // category icons for organisations without a verified logo (none at present)
+const LINK_ICONS = { team: Users, instagram: Instagram }; // WORK[].links[].kind
 
 function useFmt() {
   const { lang } = useLang();
@@ -90,6 +91,21 @@ function WorkItem({ e }) {
             </button>
           )}
           {e.confidential && L('note') && <p className="xp-note"><Lock size={11} strokeWidth={1.8} /> {L('note')}</p>}
+          {!e.confidential && Array.isArray(e.links) && e.links.length > 0 && (
+            <div className="xp-links">
+              {e.links.map((lk) => {
+                const Icon = LINK_ICONS[lk.kind] || ArrowUpRight;
+                const label = (lang === 'tr' && lk.labelTr) || lk.label;
+                return (
+                  <a key={lk.url} href={lk.url} target="_blank" rel="noopener noreferrer" className="xp-link">
+                    <Icon size={13} strokeWidth={1.6} aria-hidden="true" />
+                    <span className="xp-link-k">{label}</span>
+                    <span className="xp-link-v">{lk.text}</span>
+                  </a>
+                );
+              })}
+            </div>
+          )}
           {tags.length > 0 && <div className="xp-tags">{tags.map((tg) => <span key={tg} className="label">{tg}</span>)}</div>}
         </div>
       </article>
@@ -211,6 +227,12 @@ export default function ExperiencePage() {
         .xp-more:hover { color: var(--c-primary); }
         .xp-note { display: flex; gap: 8px; align-items: baseline; margin-top: 12px; padding: 8px 12px; border-left: 2px solid var(--c-tertiary); background: rgba(245,158,11,0.06); font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: #d8c9a8; }
         .xp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+        .xp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .xp-link { display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 12px; border: 1px solid var(--c-line); background: rgba(10,12,16,0.5); color: #c3c9d4; transition: border-color 0.3s, color 0.3s; }
+        .xp-link svg { color: var(--c-primary); flex: none; }
+        .xp-link-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-meta); }
+        .xp-link-v { font-family: var(--font-body); font-size: 13.5px; overflow-wrap: anywhere; }
+        .xp-link:hover, .xp-link:focus-visible { border-color: rgba(0,240,255,0.5); color: var(--c-ink); }
 
         .xp-aside { display: flex; flex-direction: column; gap: 16px; }
         .xp-aside .ds-meta { margin-bottom: 4px; }

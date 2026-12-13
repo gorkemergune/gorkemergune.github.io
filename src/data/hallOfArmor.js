@@ -55,6 +55,8 @@ export const PROJECT_CATEGORY = {
   'algorithm-mentor-mcp': 'agents-tools',
   'earthquake-mcp': 'agents-tools',
   'gib-mcp': 'agents-tools',
+  'yaver': 'agents-tools',
+  'nexa-campus': 'applications',
 };
 
 export const HALL_CATEGORIES = [
@@ -99,8 +101,8 @@ export const HALL_CATEGORIES = [
     id: 'agents-tools', icon: 'Bot', tone: 'cyan', floor: 'lower',
     bay: rect(278, 450, 458, 648),
     label: 'AI Agents & Tools', labelTr: 'Yapay Zekâ Ajanları & Araçlar',
-    desc: 'Models that act through real tools — function-calling agents, an offline workshop assistant, MCP servers for mentoring, earthquake data and tax rulings — plus a macOS automation utility.',
-    descTr: 'Gerçek araçlar üzerinden iş yapan modeller — tool calling ajanları, çevrimdışı bir atölye asistanı, mentorluk, deprem verisi ve özelgeler için MCP sunucuları — ve bir macOS otomasyon aracı.',
+    desc: 'Models that act through real tools — a self-hosted ten-agent personal assistant, function-calling agents, an offline workshop assistant, MCP servers for mentoring, earthquake data and tax rulings — plus a macOS automation utility.',
+    descTr: 'Gerçek araçlar üzerinden iş yapan modeller — kendi makinende çalışan on ajanlı bir kişisel asistan, tool calling ajanları, çevrimdışı bir atölye asistanı, mentorluk, deprem verisi ve özelgeler için MCP sunucuları — ve bir macOS otomasyon aracı.',
   },
   {
     id: 'hugging-face', icon: 'Package', tone: 'amber', floor: 'lower',
@@ -113,8 +115,8 @@ export const HALL_CATEGORIES = [
     id: 'applications', icon: 'Globe', tone: 'cyan', floor: 'lower',
     bay: rect(1225, 450, 1420, 648),
     label: 'Applications', labelTr: 'Uygulamalar',
-    desc: 'Products people use: a full-stack fitness tracker, a community website, a native macOS app and a desktop quiz.',
-    descTr: 'İnsanların kullandığı ürünler: full-stack fitness takipçisi, topluluk sitesi, yerel bir macOS uygulaması ve masaüstü quiz.',
+    desc: 'Products people use: my startup’s recruiting site with a live isometric campus, a full-stack fitness tracker, a community website, a native macOS app and a desktop quiz.',
+    descTr: 'İnsanların kullandığı ürünler: canlı izometrik kampüsüyle girişimimin işe alım sitesi, full-stack fitness takipçisi, topluluk sitesi, yerel bir macOS uygulaması ve masaüstü quiz.',
   },
   {
     id: 'llm-nlp', icon: 'BookOpen', tone: 'amber', floor: 'lower',
